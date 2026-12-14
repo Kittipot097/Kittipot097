@@ -8,11 +8,23 @@ Full-stack developer (TypeScript / Next.js) ที่ชอบทำระบบ
 
 - **Frontend:** TypeScript, React, Next.js (App Router), Tailwind CSS
 - **Backend / Data:** Node.js, Supabase (Postgres + Storage), Cloudflare Workers, REST API
+- **AWS (serverless):** CDK, AppSync (GraphQL + JS resolvers), DynamoDB single-table, Lambda, S3, EventBridge, DynamoDB Streams, Bedrock + Guardrails, IAM แบบ least privilege
 - **AI:** LLM structured outputs (Claude, Gemini, OpenAI), OCR (Tesseract, Typhoon OCR), VLM (Qwen2.5-VL, Donut, LayoutLMv3), RAG, Python สำหรับ benchmark โมเดล
 - **Integrations:** LINE Messaging API, Stripe Checkout, PromptPay QR
-- **Tools:** Git / GitHub Actions, Playwright, Vercel, Flutter (Dart)
+- **Tools:** Git / GitHub Actions, pnpm + Turborepo, Vitest, Playwright + axe (WCAG), Vercel, Flutter (Dart)
 
 ## 🚀 โปรเจกต์เด่น
+
+### JodMubMib Serverless — สร้าง JodMubMib ใหม่บน AWS แบบ serverless
+ถ่ายรูปใบเสร็จซ่อมรถ ให้ AI อ่าน ตรวจแก้แล้วยืนยัน แล้วระบบสร้างการแจ้งเตือนรอบซ่อมถัดไปให้เอง
+สร้างทีละขั้นเล็ก ๆ และทุกขั้น deploy แล้วทดสอบกับระบบจริงบน AWS ก่อนไปขั้นต่อไป
+- DynamoDB แบบ single-table ที่ออกแบบ key จาก access pattern, AppSync GraphQL + JS resolvers, IAM แบบ least privilege ที่มีเทสต์คุม
+- อ่านใบเสร็จด้วย Bedrock (Claude Haiku 4.5) แบบ event-driven ที่รับ event ซ้ำได้ ครอบด้วย Bedrock Guardrail และวัดผลด้วย eval (F1 0.900)
+- DynamoDB Streams → EventBridge เป็น domain event, CI ตรวจ type, เทสต์, coverage และการเข้าถึงเว็บ (axe, WCAG 2.2 AA)
+- ADR 7 ฉบับ รวมฉบับที่บันทึกว่า AI coding tools ช่วยและพลาดตรงไหนบ้าง
+
+🔗 [GitHub repo](https://github.com/Kittipot097/jodmubmib-serverless)
+`AWS CDK` `AppSync` `DynamoDB` `Lambda` `EventBridge` `Bedrock` `Next.js` `TypeScript`
 
 ### JodMubMib — ผู้ช่วยจัดการเอกสารด้วย AI ผ่าน LINE
 ส่งรูปใบเสร็จ ใบแจ้งหนี้ หรือสลิปโอนเงินให้ LINE bot แล้ว AI จะจำแนกประเภท อ่านร้าน วันที่ รายการ ยอดรวม
