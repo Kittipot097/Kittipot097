@@ -1,8 +1,7 @@
 # สวัสดีครับ ผม Kittipot 👋
 
-Full-stack developer (TypeScript / Next.js) ที่ชอบทำระบบให้ธุรกิจเล็ก ๆ ใช้งานได้จริง
+Full-stack developer (TypeScript / Next.js) ที่ชอบสร้างระบบให้ใช้งานได้จริง ตั้งแต่หน้าจอไปจนถึง backend และ cloud
 ตอนนี้กำลังทำ research เรื่อง **การใช้ AI อ่านใบเสร็จและเอกสารภาษาไทย** — เปรียบเทียบความแม่นยำของโมเดล OCR, VLM และ LLM หลายตัว แล้วนำตัวที่ดีที่สุดไปใช้ใน LINE bot
-และรับงานฟรีแลนซ์ทำเว็บและระบบหลังร้าน
 
 ## 🛠️ สกิลที่ใช้ทำงานจริง
 
@@ -38,11 +37,6 @@ Full-stack developer (TypeScript / Next.js) ที่ชอบทำระบบ
 🔗 [ลองใช้ Demo](https://kruadee-pos-staging.kruadee-pos.workers.dev)
 `JavaScript` `Cloudflare Workers` `Playwright`
 
-### APLab Studio — เว็บไซต์สตูดิโอรับทำเว็บและระบบ
-เว็บไซต์ 2 ภาษา (ไทย/อังกฤษ) ดีไซน์ Neo-Brutalism มีหน้าผลงานพร้อม case study, บริการ, ราคา, บล็อก และฟอร์มติดต่อที่ส่งอีเมลได้จริง
-🔗 [www.aplabstudio.com](https://www.aplabstudio.com/)
-`Next.js` `TypeScript` `Tailwind CSS` `Framer Motion`
-
 ### Mini Shop — ร้านค้าออนไลน์พร้อมระบบจ่ายเงิน
 ตะกร้าสินค้า กันสต๊อก จ่ายผ่าน Stripe Checkout (บัตร/พร้อมเพย์) รับ webhook และคืนเงินจากหลังร้าน (โหมด sandbox)
 🔗 [หน้าร้าน](https://mini-shop-staging.kruadee-pos.workers.dev) · [หลังร้าน](https://mini-shop-staging.kruadee-pos.workers.dev/admin)
@@ -50,5 +44,5 @@ Full-stack developer (TypeScript / Next.js) ที่ชอบทำระบบ
 
 ## 📫 ติดต่อ
 
-- Website: [aplabstudio.com](https://www.aplabstudio.com/)
+- LinkedIn: [kittipot-s-596926215](https://www.linkedin.com/in/kittipot-s-596926215/)
 - GitHub: [@Kittipot097](https://github.com/Kittipot097)
