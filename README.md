@@ -6,13 +6,23 @@ Full-stack developer (TypeScript / Next.js) ที่ชอบสร้างร
 ## 🛠️ สกิลที่ใช้ทำงานจริง
 
 - **Frontend:** TypeScript, React, Next.js (App Router), Tailwind CSS
-- **Backend / Data:** Node.js, Supabase (Postgres + Storage), Cloudflare Workers, REST API
+- **Backend / Data:** Node.js, NestJS, PostgreSQL, RabbitMQ, Supabase (Postgres + Storage), Cloudflare Workers, REST API
 - **AWS (serverless):** CDK, AppSync (GraphQL + JS resolvers), DynamoDB single-table, Lambda, S3, EventBridge, DynamoDB Streams, Bedrock + Guardrails, IAM แบบ least privilege
 - **AI:** LLM structured outputs (Claude, Gemini, OpenAI), OCR (Tesseract, Typhoon OCR), VLM (Qwen2.5-VL, Donut, LayoutLMv3), RAG, Python สำหรับ benchmark โมเดล
 - **Integrations:** LINE Messaging API, Stripe Checkout, PromptPay QR
-- **Tools:** Git / GitHub Actions, pnpm + Turborepo, Vitest, Playwright + axe (WCAG), Vercel, Flutter (Dart)
+- **Tools:** Git / GitHub Actions, pnpm + Turborepo, Vitest, Cucumber, Playwright + axe (WCAG), k6, Vercel, Flutter (Dart)
 
 ## 🚀 โปรเจกต์เด่น
+
+### HoReCa Marketplace — ระบบสั่งซื้อ B2B แบบ microservices
+ร้านอาหารใส่ของจากผู้ขายหลายรายในตะกร้าเดียว ระบบแยกออเดอร์ให้ผู้ขายแต่ละรายยืนยัน โดยไม่ขายสต็อกซ้ำแม้มี service ล่ม
+- NestJS 2 services แยกฐานข้อมูล คุยกันผ่าน RabbitMQ ด้วย transactional outbox และรับ event ซ้ำได้ — สั่งพร้อมกัน 200 ออเดอร์แย่งของ 50 ชิ้น ขายได้ 50 พอดี
+- กฎธุรกิจแยกจาก framework และเขียนเทสต์ก่อน มี unit, integration, acceptance (Gherkin), browser และ outage test
+- merge แล้ว deploy เอง พร้อมลองสั่งซื้อจริงหนึ่งรายการเพื่อยืนยัน
+- ทดสอบโหลดด้วย k6 แล้วลด CPU ของฐานข้อมูลต่อออเดอร์ 26% (วิธีวัดอยู่ใน ADR 0004)
+
+🔗 [ลองใช้ Demo](https://horeca-marketplace-web.onrender.com) (ครั้งแรกอาจรอเซิร์ฟเวอร์ตื่นถึง 1 นาที) · [GitHub repo](https://github.com/Kittipot097/horeca-marketplace)
+`NestJS` `React` `TypeScript` `PostgreSQL` `RabbitMQ` `Docker` `GitHub Actions`
 
 ### JodMubMib Serverless — สร้าง JodMubMib ใหม่บน AWS แบบ serverless
 ถ่ายรูปใบเสร็จซ่อมรถ ให้ AI อ่าน ตรวจแก้แล้วยืนยัน แล้วระบบสร้างการแจ้งเตือนรอบซ่อมถัดไปให้เอง
